@@ -1,28 +1,33 @@
 let currentIndex = 0;
 
+
 const mediaItems = document.querySelectorAll(".Image1 img, .Image1 video");
 
-const media = Array.from(mediaItems).map((item) => ({
+const media = Array.from(mediaItems).map(item => ({
   type: item.tagName.toLowerCase(),
-  src: item.tagName === "IMG" ? item.src : item.currentSrc,
+  src: item.tagName === "IMG" ? item.src : item.currentSrc
 }));
 
 const totalMedia = media.length;
 
+
+
 function openLightbox(event) {
   const index = Array.from(mediaItems).indexOf(event.target);
-  
-
   if (index === -1) return;
 
   currentIndex = index;
   updateLightbox();
+  updateDots();
+
   document.getElementById("lightbox").style.display = "flex";
 }
 
 function closeLightbox() {
   document.getElementById("lightbox").style.display = "none";
 }
+
+
 
 function change(direction) {
   currentIndex += direction;
@@ -31,7 +36,24 @@ function change(direction) {
   if (currentIndex < 0) currentIndex = totalMedia - 1;
 
   updateLightbox();
+  updateDots();
 }
+
+
+
+function updateDots() {
+  const dots = document.getElementsByClassName("dot1");
+
+  for (let dot of dots) {
+    dot.classList.remove("active");
+  }
+
+  if (dots[currentIndex]) {
+    dots[currentIndex].classList.add("active");
+  }
+}
+
+
 
 function updateLightbox() {
   const img = document.getElementById("lightbox-img");
@@ -49,11 +71,12 @@ function updateLightbox() {
   }
 }
 
-document.addEventListener("keydown", (e) => {
+
+
+document.addEventListener("keydown", e => {
   const lightbox = document.getElementById("lightbox");
   if (lightbox.style.display !== "flex") return;
 
   if (e.key === "ArrowLeft") change(-1);
   if (e.key === "ArrowRight") change(1);
 });
-

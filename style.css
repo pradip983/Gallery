@@ -15,8 +15,7 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
   overflow-y: scroll;
-  margin-left: 13%;
-  padding: 20px;
+  margin: auto;
 }
 
 .large {
@@ -27,7 +26,7 @@ body {
   font-family: "Times New Roman", Times, serif;
   font-size: 10vh;
   padding: 5px;
-  margin-left: 42%;
+  text-align: center;
   color: rgb(94, 74, 74);
 }
 
@@ -74,15 +73,15 @@ img:hover {
   transition: transform 0.3s ease-in-out;
 }
 
-.large {
+/* .large {
   big-item {
-    grid-column: 1 / span 2;
+    grid-column: 1;
   }
 }
 
 .larger {
-  grid-column: 1 / span 3;
-}
+  grid-column: 1;
+} */
 
 /* ------------------------ */
 
@@ -94,20 +93,7 @@ img:hover {
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.8);
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  flex-direction: column;
-}
-
-#lightboxV {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
   justify-content: center;
   align-items: center;
   overflow: hidden;
@@ -162,21 +148,6 @@ img:hover {
   transition: background-color 0.3s;
 }
 
-#prev-btnV,
-#next-btnV {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 20px;
-  color: #fff;
-  background-color: rgba(0, 0, 0, 0.5);
-  border: none;
-  padding: 10px;
-
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
 #prev-btn {
   left: 10px;
 }
@@ -204,3 +175,51 @@ img:hover {
 }
 
 /* -------------------- */
+
+.dot1 {
+  width: 10px;
+  height: 10px;
+  background-color: white;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.dot1.active {
+  opacity: 1;
+  background-color: red;
+}
+
+.dots {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+
+@media (min-width: 600px) and (max-width: 930px) {
+  .large {
+    grid-column: span 1;
+  }
+}
+
+@media (min-width: 100px) and (max-width: 600px) {
+  .container {
+    padding: 5px;
+    width: 85%;
+  }
+  .large {
+    grid-column: span 1;
+  }
+
+  #lightbox img {
+    width: 80vw;
+  }
+
+  #prev-btn,
+  #next-btn {
+    top: 75%;
+  }
+}
