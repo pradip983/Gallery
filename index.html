@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="title">Gallery</div>
+
+    <div class="container">
+      <div class="Image1">
+        <img
+          onclick="openLightbox(event)"
+          src="https://png.pngtree.com/thumb_back/fh260/background/20230914/pngtree-rain-drops-green-foliage-desktop-wallpaper-1280x1024-image_13249320.png"
+          alt=""
+        />
+      </div>
+
+      <div class="Image1 large">
+        <img
+          onclick="openLightbox(event)"
+          src="https://static.vecteezy.com/system/resources/thumbnails/049/855/871/small/stunning-high-resolution-nature-and-landscape-backgrounds-breathtaking-scenery-in-hd-photo.jpg"
+          alt=""
+        />
+      </div>
+      <div class="Image1">
+        <img
+          onclick="openLightbox(event)"
+          src="https://images.pexels.com/photos/36762/scarlet-honeyeater-bird-red-feathers.jpg?cs=srgb&dl=pexels-pixabay-36762.jpg&fm=jpg"
+          alt=""
+        />
+      </div>
+      <div class="Image1">
+        <img
+          onclick="openLightbox(event)"
+          src="https://static.vecteezy.com/system/resources/thumbnails/049/671/166/small/tiger-amazing-background-hd-wallpaper-photo.jpeg"
+          alt=""
+        />
+      </div>
+      <div class="Image1">
+        <img
+          onclick="openLightbox(event)"
+          src="https://static.vecteezy.com/system/resources/thumbnails/052/248/811/small/autumn-leaf-wallpaper-hd-wallpaper-free-photo.jpeg"
+          alt=""
+        />
+      </div>
+
+      <div class="Image1 large">
+        <video autoplay muted loop playsinline onclick="openLightbox(event)">
+          <source
+            src="https://media.istockphoto.com/id/1437408088/video/aerial-view-of-house-solar-panels.mp4?s=mp4-480x480-is&k=20&c=G2p-kf2-fSLWid3tP6c3F40DTWs-B8IKarwXsBVBabU="
+            type="video/mp4"
+          />
+        </video>
+      </div>
+
+      <div class="Image1">
+        <img
+          onclick="openLightbox(event)"
+          src="https://static.vecteezy.com/system/resources/thumbnails/049/855/932/small/stunning-high-resolution-nature-and-landscape-backgrounds-breathtaking-scenery-in-hd-free-photo.jpg"
+          alt=""
+        />
+      </div>
+
+      <div class="Image1">
+        <img
+          onclick="openLightbox(event)"
+          src="https://media.istockphoto.com/id/1317323736/photo/a-view-up-into-the-trees-direction-sky.jpg?s=612x612&w=0&k=20&c=i4HYO7xhao7CkGy7Zc_8XSNX_iqG0vAwNsrH1ERmw2Q="
+          alt=""
+        />
+      </div>
+
+      <div class="Image1 large">
+        <img
+          onclick="openLightbox(event)"
+          src="https://www.baltana.com/files/wallpapers-13/Indian-Independence-Day-Wallpapers-Full-HD-34902.jpg"
+          alt=""
+        />
+      </div>
+
+      <!-- <div class="Image1">
+        <video autoplay muted loop playsinline onclick="openLightbox(event)">
+          <source
+            src="https://media.istockphoto.com/id/1391178493/video/sunset-or-morning-of-aerial-view-of-the-wind-turbines-in-the-sea-renewable-energy-clean.mp4?s=mp4-480x480-is&k=20&c=Beo8zEf6JmjwUQZFtPhlPb4xvGjSFz-tcqQXTt1hGVQ="
+            type="video/mp4"
+          />
+        </video>
+      </div>
+    </div> -->
+
+    <div id="lightbox">
+      <span id="close-btn" onclick="closeLightbox()">✖</span>
+      <button id="prev-btn" onclick="change(-1)">❮</button>
+      <img id="lightbox-img" src="" />
+      <video
+        class="Light-Vid"
+        id="lightbox-vid"
+        autoplay
+        controls
+        src=""
+      ></video>
+
+      <button id="next-btn" onclick="change(1)">❯</button>
+    </div>
+
+    <script src="script.js"></script>
+
+  </body>
+  
+</html>
